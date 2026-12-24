@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giáng Sinh An Lành 2026 - Merry Christmas</title>
+    
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tải Google Fonts: Great Vibes (nghệ thuật) & Be Vietnam Pro (tiếng Việt hiện đại) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <!-- Cấu hình Tailwind mở rộng cho màu sắc & font chữ Giáng sinh -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        pine: {
+                            950: '#051510',
+                            900: '#0B2B20',
+                            800: '#123D2E',
+                        },
+                        velvet: {
+                            900: '#4A0810',
+                            800: '#780F1B',
+                            700: '#9B1B29',
+                        },
+                        gold: {
+                            200: '#FBF3D5',
+                            300: '#F5E1A4',
+                            400: '#E5C068',
+                            500: '#D4AF37',
+                            600: '#B59024',
+                        },
+                        snow: '#F8FAFC'
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shimmer': 'shimmer 3s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '200% center' },
+                            '100%': { backgroundPosition: '-200% center' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Nền gradient sang trọng kết hợp xanh thông đậm và đỏ nhung ấm áp */
+        body {
+            background: radial-gradient(circle at 50% 0%, #164233 0%, #092119 45%, #05130E 100%);
+            color: #F8FAFC;
+            overflow-x: hidden;
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+
+        /* Hiệu ứng chữ vàng kim lấp lánh */
+        .text-gold-gradient {
+            background: linear-gradient(
+                to right,
+                #D4AF37 0%,
+                #FBF3D5 25%,
+                #E5C068 50%,
+                #FBF3D5 75%,
+                #D4AF37 100%
+            );
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 5s linear infinite;
+        }
+
+        /* Kính mờ sang trọng (Glassmorphism) */
+        .glass-card {
+            background: rgba(11, 43, 32, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        /* =========================================================
+           HIỆU ỨNG CUỘN TRANG (SCROLL ANIMATIONS) - YÊU CẦU TRỌNG TÂM
+           ========================================================= */
+        
+        /* 1. Hiệu ứng mờ dần & hiện rõ khi cuộn (Fade In & Out) */
+        .scroll-fade {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .scroll-fade.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 2. Hiệu ứng ảnh trồi từ dưới lên kết hợp phóng to nhẹ (Pop-up / Slide-up & Scale) */
+        .image-pop {
+            opacity: 0;
+            transform: translateY(75px) scale(0.86);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.4s ease;
+            will-change: opacity, transform;
+        }
+
+        .image-pop.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Độ trễ (Staggered animation) cho lưới 3 ảnh */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-250 { transition-delay: 250ms; }
+        .delay-400 { transition-delay: 400ms; }
+
+        /* Hiệu ứng khi di chuột vào thẻ ảnh đã hiển thị */
+        .image-card-inner img {
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .image-card-inner:hover img {
+            transform: scale(1.07);
+        }
+
+        /* =========================================================
+           HIỆU ỨNG TREO ẢNH POLAROID TRÊN TƯỜNG ZICZAC
+           ========================================================= */
+        .polaroid-frame {
+            background: linear-gradient(145deg, #ffffff 0%, #f7f4ec 100%);
+            padding: 12px 12px 46px 12px;
+            border-radius: 4px;
+            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.65), 0 4px 12px rgba(0, 0, 0, 0.35);
+            position: relative;
+            transform-origin: top center;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+        }
+
+        .polaroid-wrap {
+            transform: rotate(var(--tilt, 0deg));
+            transform-origin: top center;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Hiệu ứng đung đưa nhẹ như gió thổi khi đã cuộn tới */
+        @keyframes gentleSway {
+            0%, 100% { transform: rotate(var(--tilt, 0deg)); }
+            50% { transform: rotate(calc(var(--tilt, 0deg) + 2.4deg)); }
+        }
+
+        @keyframes gentleSwayAlt {
+            0%, 100% { transform: rotate(var(--tilt, 0deg)); }
+            50% { transform: rotate(calc(var(--tilt, 0deg) - 2.4deg)); }
+        }
+
+        .image-pop.is-visible .polaroid-wrap.sway-a {
+            animation: gentleSway 5.5s ease-in-out infinite;
+        }
+        .image-pop.is-visible .polaroid-wrap.sway-b {
+            animation: gentleSwayAlt 6.2s ease-in-out infinite;
+        }
+
+        /* Khi di chuột vào ảnh Polaroid: thẳng lên một chút và nổi bật */
+        .polaroid-wrap:hover {
+            animation-play-state: paused !important;
+            transform: rotate(0deg) scale(1.04) translateY(-6px);
+            z-index: 30;
+        }
+        .polaroid-wrap:hover .polaroid-frame {
+            box-shadow: 0 32px 65px rgba(0, 0, 0, 0.8), 0 0 25px rgba(229, 192, 104, 0.25);
+        }
+
+        /* Kẹp gỗ nhỏ gắn ảnh lên sợi dây */
+        .wooden-clip {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 18px;
+            height: 38px;
+            background: linear-gradient(90deg, #a67c52 0%, #c9a176 45%, #8c6239 100%);
+            border-radius: 3px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.55);
+            z-index: 15;
+            border: 1px solid rgba(74, 48, 22, 0.6);
+        }
+        .wooden-clip::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: -2px;
+            right: -2px;
+            height: 4px;
+            background: linear-gradient(180deg, #e5e7eb, #6b7280);
+            border-radius: 2px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.4);
+        }
+
+        /* Bóng đèn vàng nhấp nháy dọc dây ziczac */
+        @keyframes bulbTwinkle {
+            0%, 100% { opacity: 1; filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.95)); }
+            50% { opacity: 0.45; filter: drop-shadow(0 0 2px rgba(251, 191, 36, 0.3)); }
+        }
+        .fairy-bulb {
+            animation: bulbTwinkle 2.8s ease-in-out infinite;
+        }
+        .fairy-bulb-delay-1 { animation-delay: 0.7s; }
+        .fairy-bulb-delay-2 { animation-delay: 1.4s; }
+        .fairy-bulb-delay-3 { animation-delay: 2.1s; }
+
+        /* Canvas tuyết rơi nằm cố định nhưng không cản trở click */
+        #snowCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        /* Hiệu ứng ánh sáng bokeh nền */
+        .bokeh-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.25;
+        }
+
+        /* Hiệu ứng rung lắc hộp quà khi di chuột */
+        @keyframes giftWiggle {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-6deg) scale(1.05); }
+            50% { transform: rotate(6deg) scale(1.05); }
+            75% { transform: rotate(-3deg) scale(1.02); }
+        }
+        .gift-box-btn:hover svg {
+            animation: giftWiggle 0.8s ease-in-out infinite;
+        }
+
+        /* Nắp hộp quà mở lên */
+        .gift-lid {
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-origin: center bottom;
+        }
+        .gift-opened .gift-lid {
+            transform: translateY(-28px) rotate(-18deg);
+        }
+
+        /* Tùy chỉnh thanh cuộn */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #051510;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #D4AF37, #780F1B);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="relative antialiased selection:bg-velvet-700 selection:text-gold-200">
+
+    <!-- Ánh sáng Bokeh trang trí nền -->
+    <div class="bokeh-orb w-96 h-96 bg-velvet-700 top-[-100px] left-[-100px]"></div>
+    <div class="bokeh-orb w-[500px] h-[500px] bg-gold-500 bottom-[10%] right-[-150px] opacity-15"></div>
+    <div class="bokeh-orb w-80 h-80 bg-pine-800 top-[45%] left-[10%]"></div>
+
+    <!-- Canvas hiệu ứng tuyết rơi -->
+    <canvas id="snowCanvas"></canvas>
+
+    <!-- Thanh điều khiển nổi (Bật/Tắt Tuyết & Nhạc chuông Jingle Bells) -->
+    <div class="fixed top-4 right-4 z-50 flex items-center gap-2 sm:gap-3">
+        <!-- Nút bật/tắt tuyết rơi -->
+        <button id="toggleSnowBtn" type="button" title="Bật/Tắt tuyết rơi"
+            class="flex items-center gap-2 px-3.5 py-2 rounded-full glass-card text-gold-200 hover:bg-pine-800/80 hover:border-gold-400 transition-all duration-300 text-xs sm:text-sm font-medium shadow-lg active:scale-95">
+            <span id="snowIcon" class="text-base">❄️</span>
+            <span class="hidden sm:inline" id="snowText">Tắt tuyết</span>
+        </button>
+
+        <!-- Nút bật/tắt nhạc chuông Jingle Bells -->
+        <button id="toggleMusicBtn" type="button" title="Bật/Tắt nhạc Giáng sinh"
+            class="flex items-center gap-2 px-3.5 py-2 rounded-full glass-card text-gold-200 hover:bg-velvet-800/80 hover:border-gold-400 transition-all duration-300 text-xs sm:text-sm font-medium shadow-lg active:scale-95">
+            <span id="musicIcon" class="text-base">🔇</span>
+            <span id="musicText">Bật nhạc</span>
+        </button>
+    </div>
+
+    <!-- ==========================================
+         SECTION 2: KHOẢNH KHẮC DIỆU KỲ
+         TREO TƯỜNG BẰNG DÂY ĐÈN & XẾP ZICZAC POLAROID
+         ========================================== -->
+    <section id="khoanh-khac" class="relative z-10 py-24 sm:py-32 px-4 sm:px-6 overflow-hidden">
+        <div class="max-w-5xl mx-auto">
+            
+            <!-- Tiêu đề section -->
+            <div class="text-center max-w-2xl mx-auto mb-16 sm:mb-24 scroll-fade">
+                <p class="uppercase tracking-[0.25em] text-gold-300/90 text-xs sm:text-sm font-medium mb-3">
+                    Góc kỷ niệm treo tường
+                </p>
+                <h2 class="font-script text-5xl sm:text-6xl text-gold-gradient mb-4">
+                    Khoảnh Khắc Diệu Kỳ
+                </h2>
+                <p class="text-snow/80 text-sm sm:text-base font-light">
+                    Từng tấm ảnh Polaroid được treo lên sợi dây đèn Giáng sinh ấm áp, đung đưa nhẹ theo từng nhịp cuộn trang.
+                </p>
+            </div>
+
+            <!-- Không gian tường treo dây ziczac -->
+            <div class="relative max-w-4xl mx-auto py-6">
+                
+                <!-- Sợi dây thừng & dây đèn Giáng sinh SVG chạy dọc Ziczac (Hiển thị rõ trên tablet/desktop) -->
+                <svg class="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible" viewBox="0 0 800 1320" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="ropeGrad" x1="0" y1="0" x2="800" y2="1320" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.85"/>
+                            <stop offset="50%" stop-color="#A67C52"/>
+                            <stop offset="100%" stop-color="#E5C068" stop-opacity="0.85"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Sợi dây ziczac chính (độ cong mềm mại như dây treo thật) -->
+                    <path d="M 400 -20 Q 270 30, 195 100 Q 400 220, 605 420 Q 400 540, 195 740 Q 400 860, 605 1060 Q 500 1190, 400 1340"
+                          stroke="url(#ropeGrad)" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.9"/>
+
+                    <!-- Đinh gỗ / móc treo tại các đỉnh ziczac -->
+                    <circle cx="195" cy="100" r="6" fill="#E5C068" stroke="#4A3016" stroke-width="2"/>
+                    <circle cx="605" cy="420" r="6" fill="#E5C068" stroke="#4A3016" stroke-width="2"/>
+                    <circle cx="195" cy="740" r="6" fill="#E5C068" stroke="#4A3016" stroke-width="2"/>
+                    <circle cx="605" cy="1060" r="6" fill="#E5C068" stroke="#4A3016" stroke-width="2"/>
+
+                    <!-- Bóng đèn vàng nhấp nháy dọc theo sợi dây ziczac -->
+                    <circle class="fairy-bulb" cx="305" cy="36" r="5" fill="#FDE68A"/>
+                    <circle class="fairy-bulb fairy-bulb-delay-1" cx="290" cy="162" r="5.5" fill="#FCD34D"/>
+                    <circle class="fairy-bulb fairy-bulb-delay-2" cx="400" cy="242" r="5" fill="#FEF3C7"/>
+                    <circle class="fairy-bulb fairy-bulb-delay-3" cx="515" cy="336" r="5.5" fill="#FCD34D"/>
+
+                    <circle class="fairy-bulb fairy-bulb-delay-1" cx="510" cy="482" r="5" fill="#FDE68A"/>
+                    <circle class="fairy-bulb fairy-bulb-delay-2" cx="400" cy="562" r="5.5" fill="#FEF3C7"/>
+                    <circle class="fairy-bulb fairy-bulb-delay-3" cx="285" cy="656" r="5" fill="#FCD34D"/>
+
+                    <circle class="fairy-bulb" cx="290" cy="802" r="5.5" fill="#FEF3C7"/>
+                    <circle class="fairy-bulb fairy-bulb-delay-1" cx="400" cy="882" r="5" fill="#FCD34D"/>
+                    <circle class="fairy-bulb fairy-bulb-delay-2" cx="515" cy="976" r="5.5" fill="#FDE68A"/>
+
+                    <circle class="fairy-bulb fairy-bulb-delay-3" cx="505" cy="1175" r="5" fill="#FEF3C7"/>
+                    <circle class="fairy-bulb" cx="452" cy="1260" r="5.5" fill="#FCD34D"/>
+                </svg>
+
+                <!-- Sợi dây dọc đơn giản cho màn hình điện thoại -->
+                <div class="md:hidden absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[3px] bg-gradient-to-b from-gold-400/20 via-gold-400/80 to-gold-400/20 pointer-events-none z-0"></div>
+
+                <!-- Danh sách 4 tấm ảnh Polaroid xếp Ziczac Trái - Phải -->
+                <div class="relative z-10 flex flex-col gap-16 md:gap-12 pt-4">
+                    
+                    <!-- ẢNH 1: Lệch TRÁI (nghiêng -4deg) -->
+                    <div class="flex justify-center md:justify-start md:pl-[5%] lg:pl-[7%]">
+                        <article class="image-pop delay-100 w-72 sm:w-80">
+                            <div class="polaroid-wrap sway-a" style="--tilt: -4deg;">
+                                <div class="polaroid-frame">
+                                    <div class="wooden-clip" aria-hidden="true"></div>
+                                    <div class="aspect-square w-full overflow-hidden bg-pine-900 rounded-[2px]">
+                                        <img 
+                                            src="https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=800&q=80" 
+                                            alt="Hộp quà Giáng sinh được gói cẩn thận với nơ vàng"
+                                            loading="lazy"
+                                            onerror="this.src='https://placehold.co/800x800/780F1B/F5E1A4?text=Qua+Giang+Sinh'"
+                                            class="w-full h-full object-cover"
+                                        >
+                                    </div>
+                                    <div class="mt-3 text-center">
+                                        <h3 class="font-script text-3xl text-pine-900 leading-none">Món Quà Yêu Thương</h3>
+                                        <p class="text-[11px] uppercase tracking-[0.2em] text-pine-800/70 mt-1.5 font-medium">24 • 12 • 2026</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- ẢNH 2: Lệch PHẢI (nghiêng +3deg) -->
+                    <div class="flex justify-center md:justify-end md:pr-[5%] lg:pr-[7%]">
+                        <article class="image-pop delay-250 w-72 sm:w-80">
+                            <div class="polaroid-wrap sway-b" style="--tilt: 3deg;">
+                                <div class="polaroid-frame">
+                                    <div class="wooden-clip" aria-hidden="true"></div>
+                                    <div class="aspect-square w-full overflow-hidden bg-pine-900 rounded-[2px]">
+                                        <img 
+                                            src="https://images.unsplash.com/photo-1545048702-79362596cdc9?auto=format&fit=crop&w=800&q=80" 
+                                            alt="Ánh đèn trang trí Giáng sinh ấm áp trong đêm đông"
+                                            loading="lazy"
+                                            onerror="this.src='https://placehold.co/800x800/0B2B20/F5E1A4?text=Dem+Dong+Am+Ap'"
+                                            class="w-full h-full object-cover"
+                                        >
+                                    </div>
+                                    <div class="mt-3 text-center">
+                                        <h3 class="font-script text-3xl text-pine-900 leading-none">Đêm Đông Ấm Áp</h3>
+                                        <p class="text-[11px] uppercase tracking-[0.2em] text-pine-800/70 mt-1.5 font-medium">25 • 12 • 2026</p>
+                                    </div>
+                                </div>
